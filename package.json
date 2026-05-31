@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.17",
+    "tailwindcss": "^4.1.17"
+  },
+  "name": "algeo2-questioning-reality",
+  "version": "1.0.0",
+  "description": "Tugas Besar 2 IF2123 Aljabar Linear dan Geometri 2025",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx @tailwindcss/cli -i ./src/frontend/css/input.css -o ./src/frontend/css/tailwind.css --watch",
+    "prod": "npx @tailwindcss/cli -i ./src/frontend/css/input.css -o ./src/frontend/css/tailwind.css",
+    "build": "npx @tailwindcss/cli -i ./src/frontend/css/input.css -o ./src/frontend/css/tailwind.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "github.com/IRK-23/algeo2-questioning-reality"
+  },
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,16 @@
+* {
+    font-family: "Poppins", Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body {
+    background-color: #f2f2f2;
+}
+
+input[type='number'].disable-spinner {
+    -moz-appearance:textfield;
+}
+
+input.disable-spinner::-webkit-outer-spin-button,
+input.disable-spinner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}

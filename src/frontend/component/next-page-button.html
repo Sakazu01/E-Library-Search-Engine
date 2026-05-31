@@ -1,0 +1,6 @@
+{{define "next-page-button"}}
+<form method="get" name="next-page-button" class="my-auto">
+    <input class="hidden" type="number" name="page" value="{{inc .Page}}"/>
+    <button type="submit" class="my-auto bg-neutral-200 rounded-full w-8 h-8 transition-all hover:scale-110 hover:bg-neutral-100 focus:scale-110 focus:bg-neutral-100" {{if eq .Page .MaxPage}}disabled="true"{{end}}>&gt</button>
+</form>
+{{end}}

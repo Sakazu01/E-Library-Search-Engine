@@ -1,0 +1,58 @@
+{{define "content"}}
+<section name="search" class="px-16 py-10 flex justify-between">
+    <div>
+        <a id="kembali" href="/" class="flex gap-1">
+            <p class="font-bold text-3xl my-auto">&lt</p>
+            <p class="my-auto text-lg font-bold"> Kembali </p>
+        </a>
+        <script>
+            var element = document.getElementById('kembali');
+            element.setAttribute('href', document.referrer);
+            element.onclick = function() {
+                history.back();
+                return false;
+            }
+        </script>
+    </div>
+    <div></div>
+</section>
+<section name="isi-buku" class="flex max-lg:flex-col justify-between w-11/12 max-w-6xl space-y-6 gap-16 px-12 mx-auto">
+    <div name="cover" class="flex-col max-w-72 bg-white h-fit mx-auto">
+        <img class="w-72" src="/data/{{.Book.Cover}}">
+        <div class="text-center px-2 py-2 space-y-1">
+            <hr class="border-2 border-neutral-800">
+            <h2 class="text-xl">{{.Book.Title}}</h2>
+        </div>
+    </div>
+    
+    <div name="teks-buku" class="flex-col px-10 py-10 mx-auto -mt-16 mb-10 md:w-xl h-[800px] bg-white overflow-scroll">
+        <p id="book-text" class="text-sm text-justify mb-6 w-full" >Loading...</p>
+    </div>
+</section>
+<section name="rekomendasi-buku" class="flex-col bg-white justify-center space-y-6">
+    <div class="w-11/12 max-w-6xl gap-10 px-8 mx-auto pt-10">
+        <p class="text-2xl text-center font-bold mb-6">Baca juga</p>
+    </div>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 w-11/12 max-w-6xl gap-10 px-8 mx-auto pb-10">
+        {{if ne 0 (len .RecomendedBooks)}}
+        {{range .RecomendedBooks}}
+        <a href="/book/{{.ID}}/{{kebab .Title}}" class="w-full h-full max-w-56 mx-auto bg-neutral-100 border-double border-4 border-black shadow-inner shadow-black transition-all hover:scale-105 hover:cursor-pointer focus:scale-105">
+            <div name="cover">
+                <img class="w-full" src="/data/{{.Cover}}">
+                <div class="text-center px-2 py-2 space-y-1">
+                    <hr class="border-2 border-neutral-800">
+                    <h2 class="min-h-12">{{.Title}}</h2>
+                </div>
+            </div>
+        </a>
+        {{end}}
+        {{end}}
+    </div>
+</section>
+<script>
+    fetch('/data/{{.Book.Text}}')
+        .then(response => response.text())
+        .then(text => {document.getElementById('book-text').innerText = text})
+        .catch(() => {document.getElementById('book-text').innerText = "Gagal load isi buku."})
+</script>
+{{end}}

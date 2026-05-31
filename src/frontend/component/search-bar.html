@@ -1,0 +1,29 @@
+{{define "search-bar"}}
+<search name="search" class="py-32">
+    <div class="w-full mx-auto px-24">
+        <div class="border-neutral-600 border-4 border-solid rounded-full bg-white px-6 w-full max-w-4xl mx-auto max-sm:mx-8 max-md:mx-12 flex gap-4" onclick="document.getElementById('search').focus()">
+            <img class="aspect-square w-4" src="/resources/images/search.svg">
+            <form action="/search/" method="get" class="w-full my-4">
+                <input id="search" name="title" autofocus type="search" placeholder="Cari judul buku" class="w-full h-6 border-none focus:outline-0">
+                <input type="submit" hidden />
+            </form>
+        </div>
+    </div>
+    <div class="flex justify-center gap-10 py-4">
+        <form method="post" action="/search/" class="flex" id="form-image-upload" enctype="multipart/form-data">
+            <label for="image-upload" class="flex  gap-2 hover:cursor-pointer">
+                <img class="w-10 my-auto" src="/resources/images/image-upload.png">
+                <p tabindex="0" class="my-auto border-neutral-600 border-2 px-2 py-1 bg-white border-solid rounded-full transition-colors hover:bg-neutral-100 focus:outline-2">Cari dengan gambar</p>
+            </label>
+            <input type="file" id="image-upload" name="image-upload" accept=".jpg, .jpeg, .png" class="hidden" onchange="document.getElementById('form-image-upload').submit()"/>
+        </form>
+        <form method="post" action="/search/" class="flex" id="form-text-upload" enctype="multipart/form-data">
+            <label for="text-upload" class="flex gap-2 hover:cursor-pointer">
+                <img class="w-10 my-auto" src="/resources/images/upload-file.png">
+                <p tabindex="0" class="my-auto border-neutral-600 border-2 px-2 py-1 bg-white border-solid rounded-full transition-colors hover:bg-neutral-100 focus:outline-2">Cari dengan teks</p>
+            </label>
+            <input type="file" id="text-upload" name="text-upload" accept=".txt" class="hidden" onchange="document.getElementById('form-text-upload').submit()"/>
+        </form>
+    </div>
+</search>
+{{end}}

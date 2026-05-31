@@ -1,0 +1,6 @@
+{{define "page-button"}}
+<form method="get" name="page-button" class="my-auto">
+    <input class="hidden" type="number" name="page" value="{{.}}"/>
+    <button type="submit" class="my-auto border-neutral-600 bg-white border-2 rounded-md w-8 h-8 transition-all hover:scale-110 hover:bg-neutral-100 focus:scale-110 focus:bg-neutral-100">{{.}}</button>
+</form>
+{{end}}

@@ -1,0 +1,126 @@
+{{define "content"}}
+{{template "search-bar" .}}
+<section name="daftar-buku" class="flex-col justify-center space-y-6 bg-white py-10">
+    <div class="flex-col mb-10">
+        {{if .IsSearchTitle}}
+        <h1 class="text-2xl text-center font-bold mb-6">Hasil Pencarian Judul:</h1>
+        <h2 class="text-lg text-center mb-6">"{{.SearchTitle}}"</h1>
+        {{end}} 
+        {{if .IsSearchDocument}}
+        <h1 class="text-2xl text-center font-bold mb-6">Hasil Pencarian Dengan Dokumen:</h1>
+        <h2 class="text-lg text-center mb-6">"{{.SearchDocument}}"</h1>
+        {{end}}
+        {{if .IsSearchImage}}
+        <h1 class="text-2xl text-center font-bold mb-6">Hasil Pencarian Dengan Gambar:</h1>
+        <img class="h-48 mx-auto mb-6" src="data:image/{{.ImageType}};base64, {{.SearchImage}}">
+        {{end}}
+    </div>
+    {{if eq 0 (len .Books)}}
+    <div class="w-11/12 max-w-6xl gap-10 px-8 mx-auto">
+        <p class="text-xl text-center font-bold mb-6">Tidak ada buku yang sesuai.</p>
+    </div>
+    {{else}}
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 w-11/12 max-w-6xl gap-10 px-8 mx-auto">
+        {{range .Books}}
+        <a href="/book/{{.ID}}/{{kebab .Title}}" class="w-full h-full max-w-56 mx-auto bg-neutral-100 border-double border-4 border-black shadow-inner shadow-black transition-all hover:scale-105 hover:cursor-pointer focus:scale-105">
+            <div name="cover">
+                <img class="w-full" src="/data/{{.Cover}}">
+                <div class="text-center px-2 py-2 space-y-1">
+                    <hr class="border-2 border-neutral-800">
+                    <h2 class="min-h-12">{{.Title}}</h2>
+                </div>
+            </div>
+        </a>
+        {{end}}
+    </div>
+    {{end}}
+    <div name="paginasi" class="flex-col my-10">
+        {{if and (ne 0 (len .Books)) (gt .Page 0)}}
+        <div class="text-center">
+            <p>Halaman {{.Page}} dari {{.MaxPage}}</p>
+        </div>
+        <div class="flex gap-2 justify-center">
+            {{template "prev-page-button" .}}
+            
+            {{if gt .Page 3}}
+                {{template "page-button" 1}}
+            {{end}}
+            
+            {{if gt .Page 4}}
+                {{template "page-input" .MaxPage}}
+            {{end}}
+            
+            {{if gt .Page 2}}
+                {{template "page-button" (dec (dec .Page))}}
+            {{end}}
+            
+            {{if gt .Page 1}}
+                {{template "page-button" (dec .Page)}}
+            {{end}}
+
+            {{template "page-button-active" .Page}}
+            
+            {{if lt .Page .MaxPage}}
+                {{template "page-button" (inc .Page)}}
+            {{end}}
+            
+            {{if lt .Page (dec .MaxPage)}}
+                {{template "page-button" (inc (inc .Page))}}
+            {{end}}
+            
+            {{if lt .Page (dec ( dec (dec .MaxPage)))}}
+                {{template "page-input" .MaxPage}}
+            {{end}}
+            
+            {{if lt .Page ( dec (dec .MaxPage))}}
+                {{template "page-button" .MaxPage}}
+            {{end}}
+            
+            {{template "next-page-button" .}}
+        </div>
+        {{end}}
+    </div>
+</section>
+{{if .IsSearchTitle}}
+<script id="preserve-title-query">
+    var urlParams = new URLSearchParams(window.location.search);
+    var titleParams = urlParams.get('title');
+    console.log(titleParams)
+    if (titleParams.length > 0) {
+        document.getElementsByName('page-button').forEach(v => {
+            var element = document.createElement('input')
+            element.className = "hidden"
+            element.type = "text"
+            element.name = "title"
+            element.value = titleParams
+            v.appendChild(element);
+        })
+        document.getElementsByName('page-input').forEach(v => {
+            var element = document.createElement('input')
+            element.className = "hidden"
+            element.type = "text"
+            element.name = "title"
+            element.value = titleParams
+            v.appendChild(element)
+        })
+        document.getElementsByName('next-page-button').forEach(v => {
+            var element = document.createElement('input')
+            element.className = "hidden"
+            element.type = "text"
+            element.name = "title"
+            element.value = titleParams
+            v.appendChild(element)
+        })
+        document.getElementsByName('prev-page-button').forEach(v => {
+            var element = document.createElement('input')
+            element.className = "hidden"
+            element.type = "text"
+            element.name = "title"
+            element.value = titleParams
+            v.appendChild(element)
+        })
+    }
+    document.getElementById("preseve-title-query").remove()
+</script>
+{{end}}
+{{end}}
